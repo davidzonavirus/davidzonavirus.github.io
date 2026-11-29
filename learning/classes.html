@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classes · David Nguyen</title>
+  <meta name="description" content="[One line: the classes I've taken and what I took from them]">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/stars.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!--
+    CLASSES SHELF
+    Each <article class="entry"> is one class, and one book on the Classes shelf.
+    Newest first. Give each a short unique id (e.g. id="eecs-281"); the shelf links straight to it.
+    Add class="entry fav" to mark a favorite.
+
+    Optional image (something you built in the class): add this inside .entry-body
+      <figure class="entry-fig"><img src="../assets/learning/xyz.jpg" alt="..."></figure>
+  -->
+
+  <div class="page page-mid">
+
+    <header class="top">
+      <a class="name" href="../index.html">David Nguyen</a>
+      <nav aria-label="Primary">
+        <a href="../index.html">About</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../learning.html" aria-current="page">Learning</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <a class="back" href="../learning.html">← The shelf</a>
+        <h1>Classes</h1>
+        <p><span class="ph">[One or two sentences: your school and major, and how you pick classes. e.g. "Computer Science at ___. I lean toward the ones where you build something."]</span></p>
+      </section>
+
+      <div class="entries">
+
+        <article class="entry fav" id="class-1">
+          <div class="entry-side"><p class="entry-code"><span class="ph">[CODE 000]</span></p></div>
+          <div class="entry-body">
+            <p class="entry-meta"><span class="ph">[Term YYYY]</span></p>
+            <h2 class="entry-title"><span class="ph">[Course name]</span></h2>
+            <p><span class="ph">[2–4 sentences in your voice: how you felt about it. What clicked, what was hard, whether you'd take it again. Honest beats impressive.]</span></p>
+            <p class="entry-took"><strong>Built</strong> <span class="ph">[One line: what you made in it. e.g. "a ___ in C++ that ___." Recruiters look for this.]</span></p>
+          </div>
+        </article>
+
+        <article class="entry" id="class-2">
+          <div class="entry-side"><p class="entry-code"><span class="ph">[CODE 001]</span></p></div>
+          <div class="entry-body">
+            <p class="entry-meta"><span class="ph">[Term YYYY]</span></p>
+            <h2 class="entry-title"><span class="ph">[Course name]</span></h2>
+            <p><span class="ph">[2–4 sentences: how you felt about it.]</span></p>
+            <p class="entry-took"><strong>Built</strong> <span class="ph">[optional]</span></p>
+          </div>
+        </article>
+
+        <article class="entry" id="class-3">
+          <div class="entry-side"><p class="entry-code"><span class="ph">[CODE 002]</span></p></div>
+          <div class="entry-body">
+            <p class="entry-meta"><span class="ph">[Term YYYY]</span></p>
+            <h2 class="entry-title"><span class="ph">[Course name]</span></h2>
+            <p><span class="ph">[2–4 sentences.]</span></p>
+          </div>
+        </article>
+
+        <article class="entry" id="class-4">
+          <div class="entry-side"><p class="entry-code"><span class="ph">[CODE 003]</span></p></div>
+          <div class="entry-body">
+            <p class="entry-meta"><span class="ph">[Term YYYY]</span></p>
+            <h2 class="entry-title"><span class="ph">[Course name]</span></h2>
+            <p><span class="ph">[2–4 sentences.]</span></p>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="paper-nav" aria-label="Other shelves">
+        <a href="../learning.html">← The shelf</a>
+        <a href="hardware.html">Hardware →</a>
+      </nav>
+    </main>
+
+    <footer>© 2026 David Nguyen</footer>
+
+  </div>
+</body>
+</html>

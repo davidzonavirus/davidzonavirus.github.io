@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Nguyen</title>
+  <meta name="description" content="[One-line description for search results / link previews]">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/stars.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!--
+    Placeholders look like <span class="ph">[ ... ]</span>, shown in muted italic.
+    Replace the whole span, brackets included. Search for  class="ph"  to find what's left.
+
+    Reading order is deliberate: facts first (who, links, now, experience, projects),
+    personal stuff last. The poster sits beside it all instead of in the way.
+  -->
+
+  <div class="page">
+
+    <header class="top">
+      <a class="name" href="index.html">David Nguyen</a>
+      <nav aria-label="Primary">
+        <a href="index.html" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="learning.html">Learning</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+
+      <!-- Who you are -->
+      <section class="intro">
+        <figure class="portrait">
+          <img src="assets/me.png" alt="David Nguyen" width="460" height="460">
+        </figure>
+        <div>
+          <p class="lead"><span class="ph">[One or two sentences. Who you are, what you build, what you're drawn to. e.g. "I'm a ___ at ___. I like building ___." Plain words; this is the line people actually read.]</span></p>
+          <p class="links">
+            <a href="assets/resume.pdf">Résumé</a>
+            <a href="https://github.com/davidzonavirus">GitHub</a>
+            <a href="https://www.linkedin.com/in/dnguyener/">LinkedIn</a>
+            <span class="ph">[you] [at] [domain] [dot] com</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- The poster: beside the facts, with a short caption -->
+      <aside class="poster-col" aria-label="The Martian">
+        <figure>
+          <div class="poster">
+            <img src="assets/martian-poster-original.webp"
+                 alt="Minimalist poster for The Martian: an astronaut in a yellow suit sits alone on a ridge in front of an enormous red planet.">
+          </div>
+          <figcaption>
+            <p class="caption"><span class="ph">[One or two sentences, max. Why this book. A caption, not an essay. e.g. what you took from Watney working one problem at a time, or when you read it.]</span></p>
+            <p class="credit">
+              <em>The Martian</em> by Andy Weir. Poster by Chungkong,
+              <a href="#"><span class="ph">[source link]</span></a>.
+            </p>
+          </figcaption>
+        </figure>
+      </aside>
+
+      <!-- Now -->
+      <section class="now">
+        <h2>Now</h2>
+        <div class="item">
+          <div class="item-head">
+            <h3><span class="ph">[What you're doing right now]</span></h3>
+            <span class="date">2026–</span>
+          </div>
+          <p><span class="ph">[One line, concrete. What it is and why it's interesting.]</span></p>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="exp">
+        <h2>Experience</h2>
+        <div class="item">
+          <div class="item-head">
+            <h3><span class="ph">[Role, Company]</span></h3>
+            <span class="date"><span class="ph">[years]</span></span>
+          </div>
+          <p><span class="ph">[One line, impact first: what you built and what changed because of it. A number if you have one. Strongest role on top.]</span></p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <h3><span class="ph">[Role, Company]</span></h3>
+            <span class="date"><span class="ph">[years]</span></span>
+          </div>
+          <p><span class="ph">[One line. What was hard: scale, constraints, or what you owned end to end.]</span></p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <h3><span class="ph">[Research / TA / club, Org]</span></h3>
+            <span class="date"><span class="ph">[years]</span></span>
+          </div>
+          <p><span class="ph">[One line. Leading or teaching counts. Behavioral interviews ask about it.]</span></p>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="proj">
+        <h2>Projects</h2>
+        <!-- Point each of these at the project's write-up, e.g. projects/bldc-actuator.html -->
+        <a class="item item-link" href="projects/template.html">
+          <h3><span class="ph">[Project name]</span></h3>
+          <p><span class="ph">[One line: what it is, and the hardest part you solved.]</span></p>
+        </a>
+        <a class="item item-link" href="projects/template.html">
+          <h3><span class="ph">[Project name]</span></h3>
+          <p><span class="ph">[One line. Pick projects that show range.]</span></p>
+        </a>
+        <p class="more"><a href="projects.html">All projects</a></p>
+      </section>
+
+      <!-- Skills + interests, as sentences rather than a grid -->
+      <section class="other">
+        <h2>Otherwise</h2>
+        <p><span class="ph">[One or two sentences on the tools you reach for. e.g. "Most of my work is in ___ and ___; lately I've been learning ___." Only name what you'd be happy to be quizzed on.]</span></p>
+        <p><span class="ph">[One or two sentences on what you go deep on outside work: the things you could talk about for an hour.]</span></p>
+        <p>Currently reading <em><span class="ph">[Title]</span></em> by <span class="ph">[Author]</span>. <a class="quiet" href="learning.html">More under Learning</a>.</p>
+      </section>
+
+    </main>
+
+    <footer>© 2026 David Nguyen</footer>
+
+  </div>
+</body>
+</html>

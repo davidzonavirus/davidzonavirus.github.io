@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Project name] · David Nguyen</title>
+  <meta name="description" content="[The one-line abstract below, copied here for link previews]">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/stars.js" defer></script>
+  <script src="../js/figures.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!--
+    PROJECT WRITE-UP TEMPLATE
+    Copy this file per project (e.g. projects/bldc-actuator.html) and link it from projects.html.
+
+    Images go in assets/projects/<project>/ and are referenced as ../assets/projects/<project>/file.jpg
+    Every image inside a <figure> can be clicked to view it large (js/figures.js).
+    Figures are numbered automatically, in order (Fig. 1, Fig. 2, ...). The hero isn't numbered.
+
+    FIGURE TYPES (use any, in any order, as many as you like):
+      <figure class="fig">          normal, text width
+      <figure class="fig fig-wide"> wider than the text, for photos/diagrams that need room
+      <figure class="fig fig-pair"> two images side by side, one caption (before/after, two views)
+      <figure class="fig fig-margin"> small image in the right margin, next to the paragraph after it
+      <aside class="sidenote">       a short note in the right margin (inline on phones)
+    A video works anywhere an image does:
+      <video src="..." autoplay muted loop playsinline></video>
+
+    To swap a placeholder: replace <div class="slot" ...>...</div> with <img src="..." alt="...">.
+    Delete any section or figure you don't need. Short and clear beats complete.
+  -->
+
+  <div class="page">
+
+    <header class="top">
+      <a class="name" href="../index.html">David Nguyen</a>
+      <nav aria-label="Primary">
+        <a href="../index.html">About</a>
+        <a href="../projects.html" aria-current="page">Projects</a>
+        <a href="../learning.html">Learning</a>
+      </nav>
+    </header>
+
+    <article class="paper">
+
+      <!-- ===== Title block ===== -->
+      <header class="paper-head">
+        <a class="back" href="../projects.html">← All projects</a>
+        <h1><span class="ph">[Project name]</span></h1>
+        <p class="abstract-line"><span class="ph">[One-line abstract. What it is + the headline result. e.g. "A ___ that does ___, built for $__ and reaching __."]</span></p>
+
+        <dl class="meta">
+          <div><dt>When</dt><dd><span class="ph">[Mon YYYY – Mon YYYY]</span></dd></div>
+          <div><dt>Role</dt><dd><span class="ph">[Solo / what you owned on a team of N]</span></dd></div>
+          <div><dt>Stack</dt><dd><span class="ph">[languages, tools, hardware]</span></dd></div>
+          <div><dt>Links</dt><dd>
+            <a href="#"><span class="ph">[Code]</span></a>
+            <a href="#"><span class="ph">[Demo / video]</span></a>
+            <!-- delete any link you don't have -->
+          </dd></div>
+        </dl>
+      </header>
+
+      <!-- ===== Hero ===== -->
+      <figure class="fig-hero">
+        <div class="slot" style="aspect-ratio: 16 / 9">hero · the finished thing, photographed well (dark background, side light)</div>
+        <figcaption><span class="ph">[Optional one-line caption]</span></figcaption>
+      </figure>
+
+      <!-- ===== Abstract ===== -->
+      <section class="tldr">
+        <h2>In short</h2>
+        <p><span class="ph">[3–4 sentences: what you built, why, the key technical idea, and the result with a number. If someone reads only this, they should be able to describe your project back to you. Recruiters and interviewers often stop here.]</span></p>
+      </section>
+
+      <!-- ===== Body ===== -->
+      <section>
+        <h2>Why</h2>
+        <p><span class="ph">[What problem, and why you cared about it. Personal reasons are good; they make the project yours rather than a tutorial. One or two paragraphs.]</span></p>
+        <aside class="sidenote"><span class="ph">[Margin note: a reference, an aside, a link to the paper or person that inspired it. e.g. "Modeled after ___'s 2018 thesis."]</span></aside>
+        <p><span class="ph">[Optional second paragraph: what already existed and why it wasn't enough.]</span></p>
+      </section>
+
+      <section>
+        <h2>Goals</h2>
+        <p><span class="ph">[What "done" meant, as concrete numbers where you can: budget, size, speed, accuracy, latency, deadline. Everything in Results gets measured against this.]</span></p>
+        <ul>
+          <li><span class="ph">[Goal 1, e.g. "Peak torque ≥ __ N·m"]</span></li>
+          <li><span class="ph">[Goal 2]</span></li>
+          <li><span class="ph">[Goal 3]</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Design</h2>
+        <p><span class="ph">[How it works, at a level an engineer outside your field can follow. Lead with the diagram below, then walk through it.]</span></p>
+        <figure class="fig fig-wide">
+          <div class="slot" style="aspect-ratio: 21 / 9">wide figure · system diagram, exploded CAD view, architecture</div>
+          <figcaption><span class="ph">[What the reader should notice in this figure, in one sentence. Not just what it is.]</span></figcaption>
+        </figure>
+        <!-- Margin figures sit beside the paragraph that follows them. Avoid putting one
+             right before a wide figure; the wide figure will wait below it and leave a gap. -->
+        <figure class="fig fig-margin">
+          <div class="slot" style="aspect-ratio: 1">small figure · a detail, a part, a sketch</div>
+          <figcaption><span class="ph">[Short caption]</span></figcaption>
+        </figure>
+        <p><span class="ph">[The two or three decisions that mattered most, and the alternatives you rejected. Tradeoffs are what interviewers dig into: "I chose ___ over ___ because ___, at the cost of ___."]</span></p>
+      </section>
+
+      <section>
+        <h2>Building it</h2>
+        <p><span class="ph">[The interesting parts of actually making it: what broke, the bug that took a week, the part you redesigned and why. This is where your process shows. Photos of the mess are good.]</span></p>
+        <figure class="fig fig-pair">
+          <div class="pair">
+            <div class="slot" style="aspect-ratio: 4 / 3">before / first version</div>
+            <div class="slot" style="aspect-ratio: 4 / 3">after / final version</div>
+          </div>
+          <figcaption><span class="ph">[Caption for the pair: what changed between them, and why.]</span></figcaption>
+        </figure>
+        <blockquote class="field-note">
+          <p><span class="ph">[Optional: a line from your own notes while building it. The moment it first worked, or the moment you realized something was wrong. One or two sentences, in your voice.]</span></p>
+        </blockquote>
+        <p><span class="ph">[Continue if needed.]</span></p>
+        <!-- Code is fine too, keep it short and only if it's the interesting part:
+        <pre><code>// the 10 lines that matter</code></pre>
+        -->
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <p><span class="ph">[Numbers against your goals. Be honest about what missed and by how much; that reads as maturity, not failure.]</span></p>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Goal</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ph">[metric]</span></td><td><span class="ph">[target]</span></td><td><span class="ph">[measured]</span></td></tr>
+            <tr><td><span class="ph">[metric]</span></td><td><span class="ph">[target]</span></td><td><span class="ph">[measured]</span></td></tr>
+          </tbody>
+        </table>
+        <figure class="fig">
+          <div class="slot" style="aspect-ratio: 16 / 10">figure · a plot, a test rig, a demo still (or a looping video)</div>
+          <figcaption><span class="ph">[What the plot shows, and the takeaway.]</span></figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Next time</h2>
+        <p><span class="ph">[3–5 sentences: what you'd do differently and what you'd build next. Short, specific, and it shows judgment.]</span></p>
+      </section>
+
+      <!-- ===== Prev / next ===== -->
+      <nav class="paper-nav" aria-label="More projects">
+        <a href="../projects.html">← All projects</a>
+        <a href="#"><span class="ph">[Next project]</span> →</a>
+      </nav>
+
+    </article>
+
+    <footer>© 2026 David Nguyen</footer>
+
+  </div>
+</body>
+</html>

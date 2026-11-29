@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware · David Nguyen</title>
+  <meta name="description" content="[One line: books on hardware I've read and what I took from them]">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/stars.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!--
+    HARDWARE SHELF
+    Each <article class="entry"> is one book, and one book on the Hardware shelf.
+    Give each a short unique id (e.g. id="art-of-electronics"); the shelf links straight to it.
+      class="entry fav"      marks a favorite
+      class="entry reading"  marks what you're reading now
+    Cover: put it in assets/learning/ and swap the <div class="slot"> for
+      <img src="../assets/learning/cover.jpg" alt="Cover of ...">
+  -->
+
+  <div class="page page-mid">
+
+    <header class="top">
+      <a class="name" href="../index.html">David Nguyen</a>
+      <nav aria-label="Primary">
+        <a href="../index.html">About</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../learning.html" aria-current="page">Learning</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <a class="back" href="../learning.html">← The shelf</a>
+        <h1>Hardware</h1>
+        <p><span class="ph">[One or two sentences on this shelf: what you read in this area and why.]</span></p>
+      </section>
+
+      <div class="entries">
+
+        <article class="entry fav" id="hardware-1">
+          <div class="entry-side"><div class="slot cover-slot">cover</div></div>
+          <div class="entry-body">
+            <p class="entry-meta"><span class="ph">[Read YYYY]</span></p>
+            <h2 class="entry-title"><span class="ph">[Title]</span></h2>
+            <p class="by"><span class="ph">[Author]</span></p>
+            <p><span class="ph">[2–4 sentences in your voice: how it landed. Why you picked it up, what surprised you, who you'd hand it to.]</span></p>
+            <p class="entry-took"><strong>Kept</strong> <span class="ph">[One idea from it you still use.]</span></p>
+          </div>
+        </article>
+
+        <article class="entry" id="hardware-2">
+          <div class="entry-side"><div class="slot cover-slot">cover</div></div>
+          <div class="entry-body">
+            <p class="entry-meta"><span class="ph">[Read YYYY]</span></p>
+            <h2 class="entry-title"><span class="ph">[Title 2]</span></h2>
+            <p class="by"><span class="ph">[Author]</span></p>
+            <p><span class="ph">[2–4 sentences.]</span></p>
+          </div>
+        </article>
+
+        <article class="entry" id="hardware-3">
+          <div class="entry-side"><div class="slot cover-slot">cover</div></div>
+          <div class="entry-body">
+            <p class="entry-meta"><span class="ph">[Read YYYY]</span></p>
+            <h2 class="entry-title"><span class="ph">[Title 3]</span></h2>
+            <p class="by"><span class="ph">[Author]</span></p>
+            <p><span class="ph">[2–4 sentences.]</span></p>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="paper-nav" aria-label="Other shelves">
+        <a href="classes.html">← Classes</a>
+        <a href="software.html">Software →</a>
+      </nav>
+    </main>
+
+    <footer>© 2026 David Nguyen</footer>
+
+  </div>
+</body>
+</html>

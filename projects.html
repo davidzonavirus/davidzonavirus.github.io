@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · David Nguyen</title>
+  <meta name="description" content="[One line: what kinds of things you build]">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/stars.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!--
+    PROJECTS INDEX
+    One <a class="project"> per project, best first. Each links to its own write-up in /projects/.
+    To add a project: copy projects/template.html, rename it (e.g. projects/bldc-actuator.html),
+    then copy one <a class="project"> block below and point it there.
+
+    Cover images: put them in assets/projects/<project>/cover.jpg and swap the
+    <div class="slot"> for <img src="assets/projects/<project>/cover.jpg" alt="...">.
+    Landscape, roughly 16:10. Dark or neutral backgrounds sit best on the black page.
+  -->
+
+  <div class="page page-mid">
+
+    <header class="top">
+      <a class="name" href="index.html">David Nguyen</a>
+      <nav aria-label="Primary">
+        <a href="index.html">About</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="learning.html">Learning</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <h1>Projects</h1>
+        <p><span class="ph">[One or two sentences framing the work below. What ties these together? e.g. "Things I've built to understand how ___ works." Each one has a short write-up.]</span></p>
+      </section>
+
+      <div class="projects">
+
+        <a class="project" href="projects/template.html">
+          <div class="cover">
+            <div class="slot">cover image · the finished thing, 16:10</div>
+          </div>
+          <div class="project-text">
+            <p class="project-meta"><span class="ph">[YYYY]</span> · <span class="ph">[type: hardware / software / research / ML]</span></p>
+            <h2><span class="ph">[Project name]</span></h2>
+            <p><span class="ph">[Two sentences. What it is, and the one technical idea or result that makes it interesting. Write it so a recruiter gets it and an engineer wants to click.]</span></p>
+            <p class="project-stack"><span class="ph">[stack: e.g. C++, STM32, KiCad, PyTorch]</span></p>
+          </div>
+        </a>
+
+        <a class="project" href="projects/template.html">
+          <div class="cover">
+            <div class="slot">cover image</div>
+          </div>
+          <div class="project-text">
+            <p class="project-meta"><span class="ph">[YYYY]</span> · <span class="ph">[type]</span></p>
+            <h2><span class="ph">[Project name]</span></h2>
+            <p><span class="ph">[Two sentences. Pick projects that show range: something systems-heavy, something people used, something you built purely because you were curious.]</span></p>
+            <p class="project-stack"><span class="ph">[stack]</span></p>
+          </div>
+        </a>
+
+        <a class="project" href="projects/template.html">
+          <div class="cover">
+            <div class="slot">cover image</div>
+          </div>
+          <div class="project-text">
+            <p class="project-meta"><span class="ph">[YYYY]</span> · <span class="ph">[type]</span></p>
+            <h2><span class="ph">[Project name]</span></h2>
+            <p><span class="ph">[Two sentences.]</span></p>
+            <p class="project-stack"><span class="ph">[stack]</span></p>
+          </div>
+        </a>
+
+      </div>
+    </main>
+
+    <footer>© 2026 David Nguyen</footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,726 @@
+/* =========================================================
+   Portfolio: shared styles
+   One typeface. Dark like the poster's sky, warm text,
+   and the suit's mustard used only sparingly.
+   ========================================================= */
+
+:root {
+  --bg:      #050404;   /* near pitch black; the stars do the rest */
+  --ink:     #e9e1d5;
+  --dim:     #9a8f82;
+  --faint:   #655c53;
+  --rule:    rgba(233, 225, 213, 0.08);
+  --accent:  #e7a83a;   /* the astronaut's suit */
+  --ph:      #b39c78;   /* placeholder text */
+
+  --font: "Calibri", "Carlito", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: transparent;   /* the color lives on <html> so the sky can sit between */
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  animation: fade .8s ease-out both;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+
+/* Star field (drawn by js/stars.js): covers the whole page, scrolls with it */
+html { background: var(--bg); }
+body { position: relative; }
+#sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+a { color: inherit; }
+a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--bg); }
+
+/* Placeholder copy: replace these spans with your own words */
+.ph { color: var(--ph); font-style: italic; }
+
+/* ---------- Page ---------- */
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 56px clamp(24px, 4vw, 56px) 40px;
+}
+
+/* Facts on the left, poster on the right (held in view while you scroll). */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  grid-template-areas:
+    "intro  poster"
+    "now    poster"
+    "exp    poster"
+    "proj   poster"
+    "other  poster";
+  column-gap: clamp(48px, 7vw, 104px);
+  row-gap: 64px;
+  margin-top: 64px;
+  align-items: start;
+}
+.intro      { grid-area: intro; }
+.now        { grid-area: now; }
+.exp        { grid-area: exp; }
+.proj       { grid-area: proj; }
+.other      { grid-area: other; }
+.poster-col {
+  grid-area: poster;
+  position: sticky;
+  top: 40px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.name {
+  font-size: 26px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.top nav { display: flex; gap: 22px; font-size: 16px; }
+.top nav a { color: var(--dim); text-decoration: none; }
+.top nav a:hover,
+.top nav a[aria-current="page"] { color: var(--ink); }
+
+h2 {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 10px;
+}
+
+p + p { margin-top: 12px; }
+
+/* ---------- Intro ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  /* a hairline ring so the edge reads cleanly against the black */
+  box-shadow: 0 0 0 1px rgba(233, 225, 213, 0.12);
+}
+
+.lead { font-size: 21px; line-height: 1.5; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+.links a,
+.more a,
+.quiet,
+.credit a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--faint);
+  transition: color .2s, text-decoration-color .2s;
+}
+.links a:hover,
+.more a:hover,
+.quiet:hover,
+.credit a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* ---------- The poster ---------- */
+/* The source image has a white margin + frame, and the film credit
+   at the top. Crop to the art, starting just above the title.
+   Source 1429x2000; kept region x 96–1346, y 285–1878. */
+.poster {
+  overflow: hidden;
+  aspect-ratio: 1250 / 1593;
+}
+.poster img {
+  display: block;
+  width: 114.32%;        /* 1429 / 1250 */
+  max-width: none;
+  margin-left: -7.68%;   /* 96 / 1250 */
+  margin-top: -22.8%;    /* 285 / 1250 (vertical % is relative to width) */
+  /* Slightly muted so the red doesn't pull focus from the text. */
+  filter: saturate(.85) brightness(.9);
+  transition: filter .6s ease;
+}
+.poster-col:hover .poster img { filter: none; }
+
+.poster-col figcaption { margin-top: 16px; }
+.caption {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+.credit {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--faint);
+}
+.credit em { color: var(--dim); }
+
+/* ---------- Lists ---------- */
+.item {
+  display: block;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.item:last-of-type { border-bottom: 1px solid var(--rule); }
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+.item h3 { font-size: 18px; font-weight: 700; }
+.item p { color: var(--dim); }
+.date {
+  flex: none;
+  font-size: 15px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.item-link h3 { transition: color .2s; }
+.item-link:hover h3 { color: var(--accent); }
+
+.more { margin-top: 14px; font-size: 16px; }
+
+footer {
+  margin-top: 96px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+/* ---------- Narrow screens: one column, facts first, poster before "Otherwise" ---------- */
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "now" "exp" "proj" "poster" "other";
+    row-gap: 56px;
+    margin-top: 48px;
+  }
+  .poster-col { position: static; max-width: 360px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .page { padding-top: 36px; }
+  .intro { grid-template-columns: 88px minmax(0, 1fr); gap: 20px; }
+  .lead { font-size: 19px; }
+  .item-head { flex-direction: column; gap: 0; }
+}
+
+
+/* =========================================================
+   Inner pages (Projects, Shelf)
+   ========================================================= */
+.page-mid { max-width: 960px; }
+
+.page-intro { margin-top: 64px; max-width: 620px; }
+.page-intro h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.page-intro p { color: var(--dim); font-size: 19px; }
+
+/* Placeholder image box: swap for an <img> */
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--faint);
+  border: 1px dashed var(--faint);
+  background: rgba(5, 4, 4, .6);
+}
+
+
+/* =========================================================
+   Projects index
+   ========================================================= */
+.projects { margin-top: 48px; }
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: center;
+  padding: 36px 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.project:last-child { border-bottom: 1px solid var(--rule); }
+
+.cover { aspect-ratio: 16 / 10; overflow: hidden; }
+.cover .slot { height: 100%; }
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.85) saturate(.9);
+  transition: filter .5s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.project:hover .cover img { filter: none; transform: scale(1.02); }
+
+.project-meta { font-size: 14px; color: var(--faint); }
+.project h2 {
+  margin: 4px 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  transition: color .2s;
+}
+.project:hover h2 { color: var(--accent); }
+.project p { color: var(--dim); }
+.project-text p + p { margin-top: 10px; }
+.project-stack { font-size: 14px; color: var(--faint) !important; }
+
+
+/* =========================================================
+   Project write-up ("paper")
+   Text column + a right margin for notes and small figures,
+   like a printed paper. On narrow screens the margin folds inline.
+   ========================================================= */
+.paper {
+  --text: 660px;
+  --gap: 48px;
+  --margin: 220px;
+  --reach: calc(-1 * (var(--gap) + var(--margin)));  /* how far wide things extend right */
+  max-width: calc(var(--text) + var(--gap) + var(--margin));
+  margin: 56px auto 0;
+  padding-right: calc(var(--gap) + var(--margin));
+  font-size: 19px;
+  line-height: 1.65;
+  counter-reset: sec fig;
+}
+
+.back { font-size: 15px; color: var(--dim); text-decoration: none; transition: color .2s; }
+.back:hover { color: var(--accent); }
+
+.paper h1 {
+  margin: 20px 0 12px;
+  font-size: clamp(34px, 4.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.abstract-line { font-size: 21px; line-height: 1.45; color: var(--dim); }
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px 24px;
+  margin: 28px 0 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.meta dt {
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.meta dd { margin: 2px 0 0; font-size: 16px; line-height: 1.45; }
+.meta dd a {
+  margin-right: 14px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--faint);
+}
+.meta dd a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* Sections, numbered quietly like a paper */
+.paper section { margin-top: 52px; }
+.paper h2 {
+  margin-bottom: 12px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.paper section:not(.tldr) h2::before {
+  counter-increment: sec;
+  content: counter(sec);
+  display: inline-block;
+  min-width: 1.4em;
+  font-weight: 400;
+  color: var(--faint);
+}
+.paper p + p,
+.paper section > :not(h2) + p { margin-top: 16px; }
+.paper ul, .paper ol { margin: 12px 0 0; padding-left: 22px; }
+.paper li + li { margin-top: 4px; }
+.paper li::marker { color: var(--faint); }
+
+/* The abstract */
+.tldr {
+  padding: 20px 24px;
+  border-left: 2px solid var(--accent);
+  background: rgba(231, 168, 58, .035);
+}
+.paper .tldr h2 {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---------- Figures ---------- */
+.paper figure img,
+.paper figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.paper figure img { cursor: zoom-in; }
+.paper figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.fig-hero { margin: 40px var(--reach) 0 0; }
+
+.fig { margin: 32px 0; counter-increment: fig; }
+.fig figcaption::before {
+  content: "Fig. " counter(fig) "  ";
+  white-space: pre;
+  color: var(--ink);
+}
+.fig-wide { margin-right: var(--reach); clear: right; }  /* drop below any margin items */
+.fig-hero { clear: right; }
+
+.fig-pair .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+/* Margin items: sit beside the paragraph that follows them */
+.fig-margin,
+.sidenote {
+  float: right;
+  clear: right;
+  width: var(--margin);
+  margin: 6px var(--reach) 16px 0;
+}
+.fig-margin figcaption { font-size: 14px; }
+.sidenote {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+/* A line from your build notes */
+.field-note {
+  margin: 32px 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--accent);
+  font-style: italic;
+}
+.field-note p { font-size: 21px; line-height: 1.5; color: var(--ink); }
+
+/* Tables + code */
+.paper table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.paper th {
+  padding: 8px 16px 8px 0;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-bottom: 1px solid var(--rule);
+}
+.paper td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); }
+
+.paper pre {
+  margin: 24px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: #0c0a09;
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.paper code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; }
+
+.paper-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 72px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+}
+.paper-nav a { text-decoration: none; color: var(--dim); transition: color .2s; }
+.paper-nav a:hover { color: var(--accent); }
+
+/* ---------- Lightbox (js/figures.js) ---------- */
+.lightbox {
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+.lightbox:focus, .lightbox:focus-visible { outline: none; }
+.lightbox::backdrop { background: rgba(3, 2, 2, .93); }
+.lightbox[open] { animation: fade .25s ease-out; }
+.lightbox img {
+  display: block;
+  max-width: 94vw;
+  max-height: 84vh;
+  margin: 0 auto;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+.lightbox p {
+  max-width: 70ch;
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--dim);
+}
+
+/* =========================================================
+   Shelf
+   ========================================================= */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.label-row h2 { margin: 0; }
+
+/* The ASCII bookcase (drawn by js/shelf.js) */
+.bookcase { margin: 40px 0 56px; }
+.bookcase canvas {
+  display: block;
+  margin: 0 auto;
+  background: var(--bg);
+}
+.case-readout {
+  min-height: 1.6em;
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--faint);
+  transition: color .2s;
+}
+.case-readout.on { color: var(--ink); }
+.case-readout { text-align: center; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   Shelf pages (learning/*.html): short write-ups, one per class or book
+   ========================================================= */
+.page-intro .back { display: inline-block; margin-bottom: 16px; }
+
+.entries { margin-top: 48px; }
+.entry {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 36px;
+  padding: 32px 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 32px;
+}
+.entry:last-child { border-bottom: 1px solid var(--rule); }
+.entry:target { animation: flash 2.2s ease-out; }
+
+/* left column: a cover for books, the course code for classes */
+.cover-slot { aspect-ratio: 2 / 3; font-size: 13px; }
+.entry-side img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .9);
+}
+.entry-code {
+  padding-top: 26px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-meta { font-size: 14px; color: var(--faint); }
+.entry.fav .entry-meta::after { content: " · favorite"; color: var(--accent); }
+.entry.reading .entry-meta::after { content: " · reading now"; color: var(--accent); }
+.entry h2 {
+  margin: 4px 0 2px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.entry .by { color: var(--dim); }
+.entry-body > p:not(.entry-meta):not(.by) { margin-top: 12px; max-width: 62ch; }
+.entry-took { color: var(--dim); }
+.entry-took strong {
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.entry-fig { margin-top: 16px; max-width: 420px; }
+.entry-fig img { display: block; width: 100%; height: auto; }
+
+main > .paper-nav { margin-top: 56px; }
+
+/* "reading now" tag in the list */
+.book.reading .by::after { content: " · reading now"; color: var(--accent); }
+
+/* Lists */
+.shelf-section { margin-top: 64px; }
+.section-note { color: var(--dim); margin-bottom: 8px; }
+
+.legend { font-size: 14px; color: var(--faint); }
+.dot,
+.book.fav cite::after {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+.book.fav cite::after { content: ""; margin: -2px 0 0 8px; }
+
+.group {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.group:last-child { border-bottom: 1px solid var(--rule); }
+.group h3 {
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.books, .courses { list-style: none; margin: 0; padding: 0; }
+.book + .book,
+.course + .course { margin-top: 12px; }
+
+.book cite { font-style: normal; font-weight: 700; }
+.book .by { color: var(--dim); }
+.book .by::before { content: "· "; color: var(--faint); }
+
+.course .code {
+  display: inline-block;
+  min-width: 96px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.course .title { font-weight: 700; }
+
+.book .note,
+.course .note { margin-top: 2px; font-size: 16px; color: var(--dim); }
+.course .note { padding-left: 100px; }
+
+.book.flash { animation: flash 1.8s ease-out; }
+@keyframes flash {
+  0%, 30% { background: rgba(231, 168, 58, .14); box-shadow: 0 0 0 8px rgba(231, 168, 58, .14); }
+  100%    { background: transparent; box-shadow: 0 0 0 8px transparent; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1000px) {
+  .paper { max-width: 700px; padding-right: 0; }
+  .fig-hero, .fig-wide { margin-right: 0; }
+  .fig-margin, .sidenote { float: none; width: auto; margin: 20px 0; }
+  .fig-margin { max-width: 300px; }
+  .sidenote { padding-left: 16px; border-left: 1px solid var(--faint); }
+}
+@media (max-width: 640px) {
+  .page-intro { margin-top: 40px; }
+  .project { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
+  .paper { margin-top: 36px; font-size: 18px; }
+  .fig-pair .pair { grid-template-columns: 1fr; }
+  .tldr { padding: 16px 18px; }
+  .group { grid-template-columns: 1fr; gap: 8px; }
+  .course .code { display: block; min-width: 0; font-size: 15px; }
+  .course .note { padding-left: 0; }
+  .bookcase { margin: 28px 0 40px; }
+  .entry { grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding: 24px 0; }
+  .entry-code { padding-top: 22px; font-size: 16px; }
+}

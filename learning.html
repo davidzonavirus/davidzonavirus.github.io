@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning · David Nguyen</title>
+  <meta name="description" content="[One line: what's on this page, e.g. the classes and books I've learned from]">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/stars.js" defer></script>
+  <script src="js/shelf.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!--
+    LEARNING
+    Just the bookshelf. Each shelf is one page in /learning/, listed below in
+    <nav class="shelf-index"> (hidden on screen, kept for screen readers and as the shelf's source).
+    The shelf reads each page: every <article class="entry"> becomes a book on that shelf,
+    and the rest of the shelf is filled so it always looks full.
+    To add a class or book, edit its page in /learning/. Nothing to change here.
+  -->
+
+  <div class="page page-mid">
+
+    <header class="top">
+      <a class="name" href="index.html">David Nguyen</a>
+      <nav aria-label="Primary">
+        <a href="index.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="learning.html" aria-current="page">Learning</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <h1>Learning</h1>
+        <p><span class="ph">[One or two sentences: what's on these shelves and why. e.g. the classes and books that shaped how you build. Keep it short.]</span></p>
+      </section>
+
+      <nav class="shelf-index sr-only" aria-label="Shelves">
+        <a href="learning/classes.html">Classes</a>
+        <a href="learning/hardware.html">Hardware</a>
+        <a href="learning/software.html">Software</a>
+        <a href="learning/enrichment.html">Enrichment</a>
+      </nav>
+
+      <div class="bookcase" aria-hidden="true"></div>
+    </main>
+
+    <footer>© 2026 David Nguyen</footer>
+
+  </div>
+</body>
+</html>
