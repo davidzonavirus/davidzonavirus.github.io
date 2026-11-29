@@ -1,46 +1,51 @@
 /* =========================================================
    ASCII star chart for projects.html.
 
-   Every project in <ul class="proj-source"> becomes a star ( * ) with
+   Every project card (.proj-grid .card) becomes a star ( * ) with
    its name beside it; the star and name are one real link.
    Projects that share a first tag form a constellation, joined with
    - / \ | lines and named in capitals. Mars rises in the corner.
 
-   [ map ] is the chart; [ list ] is the same projects as an ASCII tree,
-   which is also what narrow screens get.
+   Shown when [ constellation ] is picked (or the URL ends in #constellation);
+   [ normal ] shows the cards. Narrow screens get an ASCII tree instead.
    Hover a project to light up its constellation and read about it.
    ========================================================= */
 (function () {
   const mount = document.querySelector('.starmap');
-  const src = document.querySelector('.proj-source');
-  if (!mount || !src) return;
+  const grid = document.querySelector('.proj-grid');
+  const toggle = document.querySelector('.view-toggle');
+  if (!mount || !grid) return;
+  const cards = [...grid.querySelectorAll('.card')];
 
   const NICE = { ml: 'ML', ai: 'AI', web: 'Web', cad: 'CAD', pcb: 'PCB', ui: 'UI' };
   const label = t => NICE[t] || t.charAt(0).toUpperCase() + t.slice(1);
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-  const projects = [...src.querySelectorAll('a')].map((a, i) => {
-    const tags = (a.dataset.tags || '').toLowerCase().split(/\s+/).filter(Boolean);
+  const txt = (el, sel) => { const n = el.querySelector(sel); return n ? n.textContent.trim().replace(/\s+/g, ' ') : ''; };
+  const projects = cards.map((c, i) => {
+    const a = c.querySelector('a');
+    const tags = (c.dataset.tags || '').toLowerCase().split(/\s+/).filter(Boolean);
     return {
-      i, a, href: a.getAttribute('href'),
-      name: a.textContent.trim().replace(/\s+/g, ' '),
-      year: a.dataset.year || '', line: a.dataset.line || '',
+      i, a, href: a ? a.getAttribute('href') : '#',
+      name: txt(c, '.card-title') || 'Untitled',
+      year: c.dataset.year || '', line: txt(c, '.card-line'),
       tags, cat: tags[0] || 'other',
     };
   });
   if (!projects.length) return;
+
+  // "2025 · Hardware · Robotics" above each card's title
+  cards.forEach((c, i) => {
+    const m = c.querySelector('.card-meta'), p = projects[i];
+    if (m && !m.textContent.trim()) m.textContent = [p.year, ...p.tags.map(t => label(t))].filter(Boolean).join(' · ');
+  });
   const cats = [...new Set(projects.map(p => p.cat))];
   projects.forEach(p => { p.k = cats.indexOf(p.cat); });
 
   // ---- DOM ----
-  src.classList.add('sr-only');
   mount.innerHTML =
-    '<div class="starmap-bar" role="group" aria-label="View">' +
-      '<button type="button" data-view="map">[ map ]</button>' +
-      '<button type="button" data-view="list">[ list ]</button>' +
-    '</div>' +
-    '<pre class="starmap-pre" aria-hidden="true"></pre>' +
-    '<p class="starmap-readout"></p>';
+    '<pre class="starmap-pre" aria-label="Projects as a star chart"></pre>' +
+    '<p class="starmap-readout" aria-live="polite"></p>';
   const pre = mount.querySelector('pre');
   const readout = mount.querySelector('.starmap-readout');
   const IDLE = 'Each star is a project. Hover to read about it, click to open it.';
@@ -105,7 +110,7 @@
             while (x < g.w && g.link[y * g.w + x] === L && g.cls[y * g.w + x] === c0) { run += g.ch[y * g.w + x]; x++; }
             inner += c0 ? `<span class="${c0}">${esc(run)}</span>` : esc(run);
           }
-          html += `<a href="${esc(p.href)}" class="pj c${p.k}" data-i="${L}" tabindex="-1">${inner}</a>`;
+          html += `<a href="${esc(p.href)}" class="pj c${p.k}" data-i="${L}">${inner}</a>`;
         } else {
           const c0 = g.cls[i];
           let run = '';
@@ -288,7 +293,7 @@
             inner += `<span class="${row[j].cls}">${esc(row[j].t)}</span>`; j++;
           }
           j--;
-          h += `<a href="${esc(p.href)}" class="pj c${p.k}" data-i="${p.i}" tabindex="-1">${inner}</a>`;
+          h += `<a href="${esc(p.href)}" class="pj c${p.k}" data-i="${p.i}">${inner}</a>`;
         } else {
           h += seg.cls ? `<span class="${seg.cls}">${esc(seg.t)}</span>` : esc(seg.t);
         }
@@ -299,22 +304,31 @@
   }
 
   // ---- Render + interaction ----
-  let view = null, lastCols = 0, forced = null;
-  const bar = mount.querySelector('.starmap-bar');
+  // Wide screens get the star chart; narrow ones get the same projects as an ASCII tree.
+  let view = null, lastCols = 0;
 
   function render() {
+    if (mount.hidden) return;
     const cell = measure();
     const cols = Math.floor(pre.clientWidth / cell.w);
     if (!cols) return;
-    const canMap = cols >= 72;
-    const v = canMap ? (forced || 'map') : 'list';
+    const v = cols >= 72 ? 'map' : 'list';
     if (v === view && cols === lastCols) return;
     view = v; lastCols = cols;
     projects.forEach(p => { delete p.sx; delete p.sy; });
     pre.innerHTML = v === 'map' ? toHTML(drawMap(cols, cell)) : drawList(Math.min(cols, 76));
     pre.classList.toggle('is-list', v === 'list');
-    bar.hidden = !canMap;
-    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  }
+
+  // [ normal ] = the cards, [ constellation ] = the chart. #constellation links straight to it.
+  function setView(v) {
+    const star = v === 'constellation';
+    grid.hidden = star;
+    mount.hidden = !star;
+    if (toggle) toggle.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    if (star) { view = null; render(); }
+    const url = location.pathname + location.search + (star ? '#constellation' : '');
+    if (location.pathname + location.search + location.hash !== url) history.replaceState(null, '', url);
   }
 
   function focus(i) {
@@ -341,19 +355,19 @@
     if (a) focus(+a.dataset.i);
   });
   pre.addEventListener('mouseleave', () => focus(null));
-  // keyboard users move through the (hidden) source list; light up the star they're on
-  projects.forEach(p => {
-    p.a.addEventListener('focus', () => focus(p.i));
-    p.a.addEventListener('blur', () => focus(null));
-  });
-  bar.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    forced = b.dataset.view;
-    render();
-  });
+  // keyboard: tabbing onto a star lights it up too
+  pre.addEventListener('focusin', e => { const a = e.target.closest('a.pj'); if (a) focus(+a.dataset.i); });
+  pre.addEventListener('focusout', () => focus(null));
+
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b) setView(b.dataset.view);
+    });
+  }
 
   let t;
   if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(t); t = setTimeout(render, 100); }).observe(mount);
-  render();
+  setView(location.hash === '#constellation' ? 'constellation' : 'normal');
 })();

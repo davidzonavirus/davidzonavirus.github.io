@@ -9,26 +9,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <script src="js/stars.js?v=5" defer></script>
-  <script src="js/starmap.js?v=5" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/stars.js?v=6" defer></script>
+  <script src="js/starmap.js?v=6" defer></script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
   <!--
     PROJECTS
-    Each project is ONE link in the list below. The star chart (js/starmap.js) is drawn from it:
-      - the link text is the name on the chart
-      - data-tags="..."   space-separated; the FIRST tag is the constellation it belongs to
-                          (e.g. "hardware robotics" joins the Hardware constellation)
-      - data-year="2025"  shown on hover and in the list view
-      - data-line="..."   optional one-line summary, shown on hover
-    The list is hidden on screen (the chart and the [ list ] view replace it) but stays
-    for screen readers and keyboard users.
-    Each project's write-up is its own page: copy projects/template.html to projects/<slug>.html.
+    Each project is ONE <article class="card"> below, best first. That's all you edit.
+      - href                 the project's write-up (copy projects/template.html to projects/<slug>.html)
+      - the <img>            cover photo, landscape ~16:10, in assets/projects/<slug>/
+                             (swap the <div class="slot"> for <img src="..." alt="...">)
+      - .card-title          name
+      - .card-line           one or two sentences
+      - data-year            shown above the title, and in the constellation
+      - data-tags="..."      space-separated; shown above the title. The FIRST tag is the
+                             constellation the project joins in [ constellation ] view.
+
+    [ normal ] is the default. [ constellation ] (js/starmap.js) draws the same cards as an
+    ASCII star chart; link straight to it with projects.html#constellation.
   -->
 
-  <div class="page page-mid">
+  <div class="page">
 
     <header class="top">
       <a class="name" href="index.html">David Nguyen</a>
@@ -45,25 +48,170 @@
         <p><span class="ph">[One or two sentences framing the work below. What ties these together? e.g. "Things I've built to understand how ___ works." Each one has a short write-up.]</span></p>
       </section>
 
-      <!-- The ASCII star chart is drawn here -->
-      <div class="starmap"></div>
+      <div class="view-toggle" role="group" aria-label="View" hidden>
+        <button type="button" data-view="normal" aria-pressed="true">[ normal ]</button>
+        <button type="button" data-view="constellation" aria-pressed="false">[ constellation ]</button>
+      </div>
 
-      <ul class="proj-source">
-        <li><a href="projects/template.html" data-tags="hardware robotics" data-year="2026" data-line="[One line: what it is + the interesting part.]">[Project 1]</a></li>
-        <li><a href="projects/template.html" data-tags="software" data-year="2026" data-line="[One line]">[Project 2]</a></li>
-        <li><a href="projects/template.html" data-tags="ml software" data-year="2025" data-line="[One line]">[Project 3]</a></li>
-        <li><a href="projects/template.html" data-tags="hardware" data-year="2025" data-line="[One line]">[Project 4]</a></li>
-        <li><a href="projects/template.html" data-tags="software web" data-year="2025" data-line="[One line]">[Project 5]</a></li>
-        <li><a href="projects/template.html" data-tags="hardware" data-year="2025" data-line="[One line]">[Project 6]</a></li>
-        <li><a href="projects/template.html" data-tags="ml research" data-year="2025" data-line="[One line]">[Project 7]</a></li>
-        <li><a href="projects/template.html" data-tags="software" data-year="2024" data-line="[One line]">[Project 8]</a></li>
-        <li><a href="projects/template.html" data-tags="hardware robotics" data-year="2024" data-line="[One line]">[Project 9]</a></li>
-        <li><a href="projects/template.html" data-tags="software" data-year="2024" data-line="[One line]">[Project 10]</a></li>
-        <li><a href="projects/template.html" data-tags="research" data-year="2024" data-line="[One line]">[Project 11]</a></li>
-        <li><a href="projects/template.html" data-tags="hardware" data-year="2023" data-line="[One line]">[Project 12]</a></li>
-        <li><a href="projects/template.html" data-tags="software ml" data-year="2023" data-line="[One line]">[Project 13]</a></li>
-        <li><a href="projects/template.html" data-tags="software" data-year="2023" data-line="[One line]">[Project 14]</a></li>
-      </ul>
+      <div class="proj-grid">
+        <article class="card" data-tags="hardware robotics" data-year="2026">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 1]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences: what it is and the number or detail that makes it impressive. e.g. "Custom test rig for ___, loaded to __ kW at __ RPM."]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="software" data-year="2026">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 2]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="ml software" data-year="2025">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 3]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="hardware" data-year="2025">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 4]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="software web" data-year="2025">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 5]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="hardware" data-year="2025">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 6]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="ml research" data-year="2025">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 7]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="software" data-year="2024">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 8]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="hardware robotics" data-year="2024">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 9]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="software" data-year="2024">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 10]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="research" data-year="2024">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 11]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="hardware" data-year="2023">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 12]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="software ml" data-year="2023">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 13]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-tags="software" data-year="2023">
+          <a href="projects/template.html">
+            <div class="card-cover"><div class="slot">cover photo</div></div>
+            <div class="card-body">
+              <p class="card-meta"></p>
+              <h2 class="card-title"><span class="ph">[Project 14]</span></h2>
+              <p class="card-line"><span class="ph">[One or two sentences]</span></p>
+              <span class="card-more">Read more <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- [ constellation ] view, drawn from the cards above -->
+      <div class="starmap" hidden></div>
     </main>
 
     <footer>© 2026 David Nguyen</footer>

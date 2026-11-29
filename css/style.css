@@ -275,17 +275,15 @@ footer {
 /* =========================================================
    Projects index
    ========================================================= */
-/* The ASCII star chart (drawn by js/starmap.js from .proj-source) */
-.starmap { margin-top: 40px; }
-
-.starmap-bar {
+/* [ normal ]  [ constellation ] */
+.view-toggle {
   display: flex;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 16px;
+  margin-top: 36px;
   font: 13px/1.4 "Cascadia Mono", Consolas, Menlo, ui-monospace, monospace;
 }
-.starmap-bar[hidden] { display: none; }
-.starmap-bar button {
+.view-toggle[hidden] { display: none; }
+.view-toggle button {
   padding: 0;
   border: 0;
   background: none;
@@ -294,9 +292,71 @@ footer {
   cursor: pointer;
   transition: color .2s;
 }
-.starmap-bar button:hover,
-.starmap-bar button[aria-pressed="true"] { color: var(--ink); }
-.starmap-bar button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.view-toggle button:hover,
+.view-toggle button[aria-pressed="true"] { color: var(--ink); }
+.view-toggle button[aria-pressed="true"] { color: var(--accent); }
+.view-toggle button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+/* ---- [ normal ]: project cards ---- */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+.proj-grid[hidden] { display: none; }
+.card {
+  border: 1px solid var(--rule);
+  background: rgba(14, 12, 11, .92);
+  transition: border-color .25s;
+}
+.card:hover { border-color: rgba(231, 168, 58, .45); }
+.card > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+.card-cover { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--rule); }
+.card-cover .slot { height: 100%; border: 0; }
+.card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.card:hover .card-cover img { transform: scale(1.03); }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+.card-meta { font-size: 13px; color: var(--faint); }
+.card-meta:empty { display: none; }
+.card-title {
+  margin: 4px 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  transition: color .2s;
+}
+.card:hover .card-title { color: var(--accent); }
+.card-line { margin-bottom: 18px; font-size: 16px; line-height: 1.5; color: var(--dim); }
+.card-more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  background: rgba(233, 225, 213, .04);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: border-color .2s, color .2s;
+}
+.card:hover .card-more { border-color: var(--accent); color: var(--accent); }
+.card > a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 960px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .proj-grid { grid-template-columns: 1fr; } }
+
+/* ---- [ constellation ]: the ASCII star chart (js/starmap.js) ---- */
+.starmap { margin-top: 20px; }
+.starmap[hidden] { display: none; }
 
 .starmap-pre {
   margin: 0;
