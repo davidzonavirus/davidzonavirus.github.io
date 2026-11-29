@@ -57,8 +57,12 @@
     if (!force && w === lastW && h === lastH) { canvas.style.height = h + 'px'; return; }
     lastW = w; lastH = h;
 
+    // Keep the canvas under ~6 megapixels. Long pages draw at a lower resolution
+    // (the stars are faint specks, so it looks the same); a huge canvas is what
+    // makes scrolling hitch on laptops.
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (h * dpr > 16000) dpr = Math.max(1, 16000 / h);
+    const MAXPX = 6e6;
+    if (w * h * dpr * dpr > MAXPX) dpr = Math.max(1, Math.sqrt(MAXPX / (w * h)));
     canvas.style.height = h + 'px';
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -74,7 +78,7 @@
     const blocked = (x, y) => clear.some(c => x > c[0] && x < c[2] && y > c[1] && y < c[3]);
 
     const plot = (x, y, st) => {
-      if (blocked(x, y)) return;
+      if (blocked(x, y)) return false;
       if (st.glow) {
         const rg = ctx.createRadialGradient(x, y, 0, x, y, st.size * 5);
         rg.addColorStop(0, `rgba(${st.tint},${st.alpha * 0.35})`);
@@ -84,7 +88,9 @@
       }
       ctx.fillStyle = `rgba(${st.tint},${st.alpha})`;
       ctx.beginPath(); ctx.arc(x, y, st.size, 0, Math.PI * 2); ctx.fill();
+      return true;
     };
+    const bright = [];   // candidates for the occasional glint
 
     const r = rng(SKY.seed);
 
@@ -126,8 +132,43 @@
       for (let i = 0; i < n; i++) {
         const x = tr() * w, y = ty + tr() * TILE;
         const st = star(tr, false);
-        if (y <= h) plot(x, y, st);
+        if (y <= h && plot(x, y, st) && st.alpha > 0.45 && st.size > 0.95) bright.push({ x, y, tint: st.tint });
       }
+    }
+
+    glints(bright, w, h);
+  }
+
+  // ---- Glints: a handful of the brighter stars briefly catch the light ----
+  // Tiny elements on top of the canvas, animated with opacity/transform only
+  // (GPU, no redraws). Each rests 7-15s between glints, at random offsets,
+  // so only one or two are ever visible at once.
+  let layer = null;
+  function glints(bright, w, h) {
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'glints';
+      layer.setAttribute('aria-hidden', 'true');
+      canvas.after(layer);
+    }
+    layer.style.height = h + 'px';
+    layer.textContent = '';
+    const r = rng(SKY.seed + 99);
+    // shuffle the candidates (same order every visit), then take a few per screen
+    for (let i = bright.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [bright[i], bright[j]] = [bright[j], bright[i]];
+    }
+    const n = Math.min(bright.length, 18, Math.max(3, Math.round(h / 420)));
+    for (let i = 0; i < n; i++) {
+      const b = bright[i];
+      const el = document.createElement('i');
+      el.className = 'glint';
+      const dur = 7 + r() * 8;
+      el.style.cssText =
+        `left:${b.x.toFixed(1)}px;top:${b.y.toFixed(1)}px;` +
+        `--c:${b.tint};--d:${dur.toFixed(2)}s;--t:${(-r() * dur).toFixed(2)}s`;
+      layer.appendChild(el);
     }
   }
 

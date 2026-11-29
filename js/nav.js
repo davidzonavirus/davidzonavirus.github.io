@@ -51,3 +51,61 @@
   document.addEventListener('touchstart', prefetch, { passive: true });
   document.addEventListener('focusin', prefetch);
 })();
+
+/* =========================================================
+   Smooth mouse-wheel scrolling.
+   A mouse wheel moves the page in ~100px jumps (more so when the OS
+   turns animations off). Each notch now eases the page to its new
+   spot over ~0.2s instead: quick to settle, not floaty.
+   Left alone: trackpads and touch (already smooth), Ctrl/Shift+wheel,
+   sideways scrolling, scrollable boxes inside the page, open dialogs.
+   ========================================================= */
+(function () {
+  const se = document.scrollingElement || document.documentElement;
+  const EASE = 0.22;            // share of the remaining distance covered per frame (60fps)
+  let target = 0, current = 0, running = false, last = 0;
+
+  const maxScroll = () => se.scrollHeight - window.innerHeight;
+
+  // Is there a scrollable box under the pointer that can still scroll this way?
+  function innerScroller(el, dy) {
+    for (; el instanceof Element && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight) continue;
+      const oy = getComputedStyle(el).overflowY;
+      if (oy !== 'auto' && oy !== 'scroll') continue;
+      if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+    }
+    return false;
+  }
+
+  window.addEventListener('wheel', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.querySelector('dialog[open]')) return;
+    let dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+    // trackpads send lots of small/fractional deltas and are smooth already
+    if (e.deltaMode === 0 && (Math.abs(dy) < 40 || dy % 1 !== 0)) return;
+    if (innerScroller(e.target, dy)) return;
+
+    e.preventDefault();
+    if (!running) { current = se.scrollTop; target = current; }
+    target = Math.max(0, Math.min(maxScroll(), target + dy));
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+  }, { passive: false });
+
+  function step(now) {
+    const dt = Math.min(64, now - last);
+    last = now;
+    const k = 1 - Math.pow(1 - EASE, dt / 16.67);   // same feel at any refresh rate
+    current += (target - current) * k;
+    if (Math.abs(target - current) < 0.5) current = target;
+    se.scrollTop = current;
+    if (current !== target) requestAnimationFrame(step);
+    else running = false;
+  }
+
+  // Scrolled some other way (keys, scrollbar, a link)? Pick up from there.
+  window.addEventListener('scroll', () => {
+    if (!running) current = target = se.scrollTop;
+  }, { passive: true });
+})();
