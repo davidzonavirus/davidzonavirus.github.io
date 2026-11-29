@@ -1,7 +1,7 @@
 /* Click any image inside a <figure> on a project page to view it large.
    Click again, press Esc, or click outside to close. */
 (function () {
-  const imgs = document.querySelectorAll('.paper figure img');
+  const imgs = document.querySelectorAll('.paper figure img, .gallery figure img');
   if (!imgs.length) return;
 
   const box = document.createElement('dialog');

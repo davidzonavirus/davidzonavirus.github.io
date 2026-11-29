@@ -1009,3 +1009,81 @@ main > .paper-nav { margin-top: 56px; }
   0%, 91%, 100% { opacity: 0; }
   95%           { opacity: .7; }
 }
+
+
+/* =========================================================
+   "More about me" button (front page) and section (learning.html#about-me)
+   ========================================================= */
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  background: rgba(233, 225, 213, .03);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--dim);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.more-btn:hover { color: var(--accent); border-color: var(--accent); }
+.more-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.portrait .more-btn { margin-top: 12px; }
+/* phones: the photo column is narrow, so let the button wrap inside it */
+@media (max-width: 640px) {
+  .portrait .more-btn { white-space: normal; font-size: 12px; padding: 4px 8px; max-width: 100%; }
+}
+
+.about-more {
+  margin-top: 8px;
+  padding-top: 48px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 24px;
+}
+.about-more h2 {
+  margin-bottom: 12px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.about-more .lead { max-width: 62ch; }
+
+.about-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+  margin-top: 36px;
+}
+.about-blocks h3 { margin-bottom: 4px; font-size: 18px; font-weight: 700; }
+.about-blocks p { color: var(--dim); }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 44px;
+}
+.gallery figure { margin: 0; }
+.gallery .slot,
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.gallery img { cursor: zoom-in; transition: opacity .3s; }
+.gallery img:hover { opacity: .88; }
+.gallery figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--faint); }
+
+@media (max-width: 760px) {
+  .about-blocks { grid-template-columns: 1fr; gap: 22px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .gallery { grid-template-columns: 1fr; }
+}

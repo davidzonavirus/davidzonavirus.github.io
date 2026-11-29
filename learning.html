@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning / More about me · David Nguyen</title>
+  <title>Learning / About me · David Nguyen</title>
   <meta name="description" content="[One line: what's on this page, e.g. the classes and books I've learned from]">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10">
-  <script src="js/shelf.js?v=10" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <script src="js/shelf.js?v=11" defer></script>
+  <script src="js/figures.js?v=11" defer></script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -28,15 +29,15 @@
     <header class="top">
       <a class="name" href="index.html">David Nguyen</a>
       <nav aria-label="Primary">
-        <a href="index.html">About</a>
+        <a href="index.html">Abstract</a>
         <a href="projects.html">Projects</a>
-        <a href="learning.html" aria-current="page">Learning / More about me<span class="nav-mark" aria-hidden="true"></span></a>
+        <a href="learning.html" aria-current="page">Learning / About me<span class="nav-mark" aria-hidden="true"></span></a>
       </nav>
     </header>
 
     <main>
       <section class="page-intro">
-        <h1>Learning / More about me</h1>
+        <h1>Learning / About me</h1>
         <p><span class="ph">[One or two sentences: what's on these shelves and why. e.g. the classes and books that shaped how you build. Keep it short.]</span></p>
       </section>
 
@@ -48,13 +49,56 @@
       </nav>
 
       <div class="bookcase" aria-hidden="true"></div>
+
+      <!--
+        MORE ABOUT ME
+        The "More about me" buttons on the front page link here (learning.html#about-me).
+        Write it in your own voice. Keep each block short; the photos do a lot of the work.
+
+        Photos: put them in assets/about/ and swap each <div class="slot"> for
+          <img src="assets/about/name.jpg" alt="what's in the photo">
+        Clicking a photo opens it large (js/figures.js). Add or remove <figure>s freely;
+        the grid is 3 across on desktop, 2 on tablets, 1 on phones. Portrait-ish (4:5) crops best.
+      -->
+      <section class="about-more" id="about-me">
+        <h2>More about me</h2>
+        <p class="lead"><span class="ph">[Two or three sentences: who you are when you're not building things. Where you're from, what you care about, what a good weekend looks like. This is the part people remember after an interview.]</span></p>
+
+        <div class="about-blocks">
+          <div>
+            <h3><span class="ph">[Heading, e.g. Where I'm from]</span></h3>
+            <p><span class="ph">[A few sentences. Family, hometown, the thing that got you into engineering in the first place.]</span></p>
+          </div>
+          <div>
+            <h3><span class="ph">[Heading, e.g. Outside of work]</span></h3>
+            <p><span class="ph">[A few sentences. Sports, music, games, food, whatever you'd talk about for an hour.]</span></p>
+          </div>
+          <div>
+            <h3><span class="ph">[Heading, e.g. Right now]</span></h3>
+            <p><span class="ph">[What you're into or working toward these days. Easy to keep fresh.]</span></p>
+          </div>
+          <div>
+            <h3><span class="ph">[Heading, e.g. Say hi about]</span></h3>
+            <p><span class="ph">[Things you'd love to be asked about, so people have an easy way to start a conversation.]</span></p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure><div class="slot">photo</div><figcaption><span class="ph">[Short caption: where, when, or why it matters]</span></figcaption></figure>
+          <figure><div class="slot">photo</div><figcaption><span class="ph">[Caption]</span></figcaption></figure>
+          <figure><div class="slot">photo</div><figcaption><span class="ph">[Caption]</span></figcaption></figure>
+          <figure><div class="slot">photo</div><figcaption><span class="ph">[Caption]</span></figcaption></figure>
+          <figure><div class="slot">photo</div><figcaption><span class="ph">[Caption]</span></figcaption></figure>
+          <figure><div class="slot">photo</div><figcaption><span class="ph">[Caption]</span></figcaption></figure>
+        </div>
+      </section>
     </main>
 
     <footer>© 2026 David Nguyen</footer>
 
   </div>
   <!-- drawn before the first paint so the sky is there the moment the page appears -->
-  <script src="js/stars.js?v=10"></script>
-  <script src="js/nav.js?v=10"></script>
+  <script src="js/stars.js?v=11"></script>
+  <script src="js/nav.js?v=11"></script>
 </body>
 </html>
