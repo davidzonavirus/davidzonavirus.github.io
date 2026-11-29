@@ -26,7 +26,6 @@ body {
   font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  animation: fade .8s ease-out both;
 }
 
 h1, h2, h3, p, figure { margin: 0; }
@@ -96,7 +95,16 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
   text-decoration: none;
 }
 .top nav { display: flex; gap: 22px; font-size: 16px; }
-.top nav a { color: var(--dim); text-decoration: none; }
+.top nav a { position: relative; color: var(--dim); text-decoration: none; }
+/* the mustard mark under the current page (it glides between pages) */
+.nav-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--accent);
+}
 .top nav a:hover,
 .top nav a[aria-current="page"] { color: var(--ink); }
 
@@ -221,7 +229,48 @@ footer {
 }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+/* =========================================================
+   Moving between pages. Works in every browser (js/nav.js + this CSS).
+   The header and sky never move (they're identical on every page).
+   Only the content animates, with opacity + transform (GPU, no jank):
+     leaving  → lifts up and fades out   (0.16s)
+     arriving → rises into place          (0.5s)
+   ========================================================= */
+/* "backwards": hold the start state only until it plays, then let go,
+   so the leaving fade below can take over smoothly */
+main { animation: page-in .5s cubic-bezier(.22, 1, .36, 1) backwards; }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
+
+html.leaving main {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity .16s ease-in, transform .16s ease-in;
+}
+
+/* Bonus where the browser supports cross-page View Transitions (Chrome, Edge,
+   Safari): the mustard mark under the menu glides to the new page.
+   Everything else switches instantly underneath, so the animation above
+   is the only thing you see. */
+@view-transition { navigation: auto; }
+.nav-mark { view-transition-name: nav-mark; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-group(nav-mark) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* "Reduce motion" (e.g. Windows' Animation effects turned off) means no
+   movement, not no smoothness: keep a soft fade, drop the drift and glide. */
+@media (prefers-reduced-motion: reduce) {
+  main { animation: page-fade .35s ease-out backwards; }
+  html.leaving main { transform: none; transition: opacity .14s ease-in; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+@keyframes page-fade { from { opacity: 0; } }
 
 /* ---------- Narrow screens: one column, facts first, poster before "Otherwise" ---------- */
 @media (max-width: 860px) {
@@ -246,7 +295,10 @@ footer {
 /* =========================================================
    Inner pages (Projects, Shelf)
    ========================================================= */
-.page-mid { max-width: 960px; }
+/* Same page width everywhere so the header never shifts between pages;
+   text-heavy pages just keep their content to a narrower column. */
+.page-mid main,
+.page-mid footer { max-width: 960px; }
 
 .page-intro { margin-top: 64px; max-width: 620px; }
 .page-intro h1 {
@@ -646,12 +698,15 @@ footer {
 .label-row h2 { margin: 0; }
 
 /* The ASCII bookcase (drawn by js/shelf.js) */
-.bookcase { margin: 40px 0 56px; }
+.bookcase { margin: 40px 0 56px; min-height: 690px; }   /* holds its space while it draws */
 .bookcase canvas {
   display: block;
   margin: 0 auto;
   background: var(--bg);
+  opacity: 0;
+  transition: opacity .4s ease;
 }
+.bookcase.is-ready canvas { opacity: 1; }
 .case-readout {
   min-height: 1.6em;
   margin-top: 12px;
@@ -817,3 +872,80 @@ main > .paper-nav { margin-top: 56px; }
   .entry { grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding: 24px 0; }
   .entry-code { padding-top: 22px; font-size: 16px; }
 }
+
+
+/* =========================================================
+   About: Discord / Contact buttons that look like the other links,
+   and the Contact dialog (js/contact.js)
+   ========================================================= */
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--faint);
+  transition: color .2s, text-decoration-color .2s;
+}
+.link-btn:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.link-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.link-btn.is-copied { color: var(--accent); text-decoration-color: var(--accent); }
+.links .contact-open { color: var(--accent); text-decoration-color: rgba(231, 168, 58, .5); }
+
+.contact {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: #0d0b0a;
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
+}
+.contact::backdrop { background: rgba(3, 2, 2, .78); backdrop-filter: blur(2px); }
+.contact[open] { animation: contact-in .22s cubic-bezier(.2, .7, .2, 1); }
+@keyframes contact-in { from { opacity: 0; transform: translateY(8px); } }
+
+.contact-form { display: grid; gap: 14px; padding: 22px 24px 24px; }
+.contact-head { display: flex; justify-content: space-between; align-items: baseline; }
+.contact-head h2 { margin: 0; }
+.contact-close {
+  border: 0;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--faint);
+  cursor: pointer;
+}
+.contact-close:hover { color: var(--ink); }
+.contact label { display: grid; gap: 4px; font-size: 14px; color: var(--dim); }
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  background: #151210;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.contact input:focus,
+.contact textarea:focus { outline: none; border-color: var(--accent); }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; }
+.contact-send {
+  padding: 8px 18px;
+  border: 1px solid var(--accent);
+  background: rgba(231, 168, 58, .1);
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+.contact-send:hover { background: rgba(231, 168, 58, .2); }
+.contact-alt { font-size: 14px; color: var(--faint); }
+.contact-alt a { color: var(--dim); }

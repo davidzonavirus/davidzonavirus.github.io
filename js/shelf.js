@@ -328,12 +328,26 @@
     if (!hit) return;
     show(hit);
     const b = hit.it.b;
-    window.location.href = hit.row.shelf.href + (b.real && b.id ? '#' + b.id : '');
+    const to = hit.row.shelf.href + (b.real && b.id ? '#' + b.id : '');
+    // same exit fade as links (js/nav.js)
+    document.documentElement.classList.add('leaving');
+    setTimeout(() => { window.location.href = to; }, 160);
   });
 
-  let t;
-  if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(t); t = setTimeout(build, 80); }).observe(root);
-  build();                                          // full shelves right away...
+  // Draw once, after the shelf pages have been read (so the books never reshuffle),
+  // then fade the case in. If reading is slow, draw anyway after a moment.
+  let ready = false, t;
+  function go() {
+    if (ready) return;
+    ready = true;
+    artW = 0; build();
+    root.classList.add('is-ready');
+  }
   Promise.all([loadItems(), document.fonts ? document.fonts.ready : null])
-    .then(() => { artW = 0; build(); });            // ...then with your entries in front
+    .then(() => { if (ready) { artW = 0; build(); } else go(); }, go);
+  setTimeout(go, 900);
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    if (!ready) return;
+    clearTimeout(t); t = setTimeout(build, 80);
+  }).observe(root);
 })();

@@ -116,11 +116,18 @@
       if (x >= 0 && x <= w && y >= 0 && y <= h) plot(x, y, st);
     }
 
-    // General field over the whole page
-    const count = Math.round(w * h * SKY.density);
-    for (let i = 0; i < count; i++) {
-      const x = r() * w, y = r() * h;
-      plot(x, y, star(r, false));
+    // General field over the whole page, in fixed 800px bands from the top.
+    // Each band has its own seed, so the sky is identical on every page
+    // (only how far down it goes changes), and page changes don't make it jump.
+    const TILE = 800;
+    for (let ty = 0; ty < h; ty += TILE) {
+      const tr = rng(SKY.seed * 1000 + ty / TILE + 1);
+      const n = Math.round(w * TILE * SKY.density);
+      for (let i = 0; i < n; i++) {
+        const x = tr() * w, y = ty + tr() * TILE;
+        const st = star(tr, false);
+        if (y <= h) plot(x, y, st);
+      }
     }
   }
 

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <script src="js/stars.js?v=6" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <script src="js/contact.js?v=9" defer></script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -27,7 +27,7 @@
     <header class="top">
       <a class="name" href="index.html">David Nguyen</a>
       <nav aria-label="Primary">
-        <a href="index.html" aria-current="page">About</a>
+        <a href="index.html" aria-current="page">About<span class="nav-mark" aria-hidden="true"></span></a>
         <a href="projects.html">Projects</a>
         <a href="learning.html">Learning</a>
       </nav>
@@ -42,11 +42,20 @@
         </figure>
         <div>
           <p class="lead"><span class="ph">[One or two sentences. Who you are, what you build, what you're drawn to. e.g. "I'm a ___ at ___. I like building ___." Plain words; this is the line people actually read.]</span></p>
+          <!--
+            Instagram: put your handle in the link.
+            Discord: there's no public profile URL by username, so the button copies it.
+              Put your username in data-copy. (If you'd rather link, use
+              https://discord.com/users/<your numeric user ID> in an <a> instead.)
+            Contact me: opens the dialog at the bottom of this page; set your email there.
+          -->
           <p class="links">
             <a href="assets/resume.pdf">Résumé</a>
             <a href="https://github.com/davidzonavirus">GitHub</a>
             <a href="https://www.linkedin.com/in/dnguyener/">LinkedIn</a>
-            <span class="ph">[you] [at] [domain] [dot] com</span>
+            <a href="https://www.instagram.com/david.nguyen.z/">Instagram</a>
+            <button type="button" class="link-btn copy" data-copy="zoronavirus" data-label="Discord" title="Copy my Discord username: zoronavirus">Discord</button>
+            <button type="button" class="link-btn contact-open">Contact me</button>
           </p>
         </div>
       </section>
@@ -134,5 +143,32 @@
     <footer>© 2026 David Nguyen</footer>
 
   </div>
+
+  <!--
+    CONTACT
+    The email is split into data-user + data-domain and joined by js/contact.js,
+    so simple spam bots scanning the page don't find a ready-made address.
+    "Send" opens the visitor's email app with the message filled in; nothing is stored anywhere.
+    (Want messages to arrive without an email app? A form service like Formspree can replace this later.)
+  -->
+  <dialog class="contact" data-user="nguyener" data-domain="umich.edu" aria-labelledby="contact-title">
+    <form class="contact-form">
+      <div class="contact-head">
+        <h2 id="contact-title">Contact</h2>
+        <button type="button" class="contact-close" aria-label="Close">&times;</button>
+      </div>
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Your email <input type="email" name="from" autocomplete="email" required></label>
+      <label>Message <textarea name="message" rows="5" required></textarea></label>
+      <div class="contact-actions">
+        <button type="submit" class="contact-send">Send</button>
+        <p class="contact-alt">or email <a class="contact-email" href="#">nguyener [at] umich [dot] edu</a>
+          <button type="button" class="link-btn copy" data-copy-email data-label="copy">copy</button></p>
+      </div>
+    </form>
+  </dialog>
+  <!-- drawn before the first paint so the sky is there the moment the page appears -->
+  <script src="js/stars.js?v=9"></script>
+  <script src="js/nav.js?v=9"></script>
 </body>
 </html>
