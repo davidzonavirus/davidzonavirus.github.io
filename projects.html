@@ -9,24 +9,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/stars.js" defer></script>
-  <script src="js/projects.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/stars.js?v=5" defer></script>
+  <script src="js/starmap.js?v=5" defer></script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
   <!--
     PROJECTS
-    Write each project ONCE, as an <li class="proj"> in the list below, best or newest first.
-    Everything else on the page is built from that list (js/projects.js):
-      - data-featured      shows it in "Selected" at the top (the first 3 marked are used)
-      - data-tags="..."    space-separated categories; they become the filters and the
-                           type shown on each row (e.g. "hardware robotics")
-      - <img class="proj-cover" src="..."> the cover, shown in the hover preview and the
-                           featured cards. Landscape, about 16:10, in assets/projects/<slug>/
-      - .proj-stack        the tools, shown in the preview
-    Each project's write-up is its own page: copy projects/template.html to projects/<slug>.html
-    and point the row's link at it.
+    Each project is ONE link in the list below. The star chart (js/starmap.js) is drawn from it:
+      - the link text is the name on the chart
+      - data-tags="..."   space-separated; the FIRST tag is the constellation it belongs to
+                          (e.g. "hardware robotics" joins the Hardware constellation)
+      - data-year="2025"  shown on hover and in the list view
+      - data-line="..."   optional one-line summary, shown on hover
+    The list is hidden on screen (the chart and the [ list ] view replace it) but stays
+    for screen readers and keyboard users.
+    Each project's write-up is its own page: copy projects/template.html to projects/<slug>.html.
   -->
 
   <div class="page page-mid">
@@ -46,158 +45,25 @@
         <p><span class="ph">[One or two sentences framing the work below. What ties these together? e.g. "Things I've built to understand how ___ works." Each one has a short write-up.]</span></p>
       </section>
 
-      <!-- Filled from the projects marked data-featured -->
-      <section class="featured-wrap">
-        <h2>Selected</h2>
-        <div class="featured"></div>
-      </section>
+      <!-- The ASCII star chart is drawn here -->
+      <div class="starmap"></div>
 
-      <section class="proj-index">
-        <div class="proj-head">
-          <h2>All projects</h2>
-          <div class="proj-filters" role="toolbar" aria-label="Filter projects"></div>
-        </div>
-
-        <div class="proj-body">
-          <ul class="proj-list">
-          <li class="proj" data-tags="hardware robotics" data-featured>
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2026]</span></span>
-              <span class="proj-name"><span class="ph">[Project 1]</span></span>
-              <span class="proj-line"><span class="ph">[One line: what it is + the interesting part. Shown in the list, the preview and the featured card.]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="software" data-featured>
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2026]</span></span>
-              <span class="proj-name"><span class="ph">[Project 2]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="ml software" data-featured>
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2025]</span></span>
-              <span class="proj-name"><span class="ph">[Project 3]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="hardware">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2025]</span></span>
-              <span class="proj-name"><span class="ph">[Project 4]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="software web">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2025]</span></span>
-              <span class="proj-name"><span class="ph">[Project 5]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="hardware">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2025]</span></span>
-              <span class="proj-name"><span class="ph">[Project 6]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="ml research">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2025]</span></span>
-              <span class="proj-name"><span class="ph">[Project 7]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="software">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2024]</span></span>
-              <span class="proj-name"><span class="ph">[Project 8]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="hardware robotics">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2024]</span></span>
-              <span class="proj-name"><span class="ph">[Project 9]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="software">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2024]</span></span>
-              <span class="proj-name"><span class="ph">[Project 10]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="research">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2024]</span></span>
-              <span class="proj-name"><span class="ph">[Project 11]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="hardware">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2023]</span></span>
-              <span class="proj-name"><span class="ph">[Project 12]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="software ml">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2023]</span></span>
-              <span class="proj-name"><span class="ph">[Project 13]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          <li class="proj" data-tags="software">
-            <a href="projects/template.html">
-              <span class="proj-year"><span class="ph">[2023]</span></span>
-              <span class="proj-name"><span class="ph">[Project 14]</span></span>
-              <span class="proj-line"><span class="ph">[One line]</span></span>
-              <span class="proj-stack"><span class="ph">[stack]</span></span>
-            </a>
-            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
-          </li>
-          </ul>
-
-          <!-- Filled on hover / focus. Hidden on small screens. -->
-          <aside class="proj-preview" aria-hidden="true">
-            <div class="preview-cover"></div>
-            <p class="preview-meta"></p>
-            <h3 class="preview-name"></h3>
-            <p class="preview-line"></p>
-            <p class="preview-stack"></p>
-          </aside>
-        </div>
-      </section>
+      <ul class="proj-source">
+        <li><a href="projects/template.html" data-tags="hardware robotics" data-year="2026" data-line="[One line: what it is + the interesting part.]">[Project 1]</a></li>
+        <li><a href="projects/template.html" data-tags="software" data-year="2026" data-line="[One line]">[Project 2]</a></li>
+        <li><a href="projects/template.html" data-tags="ml software" data-year="2025" data-line="[One line]">[Project 3]</a></li>
+        <li><a href="projects/template.html" data-tags="hardware" data-year="2025" data-line="[One line]">[Project 4]</a></li>
+        <li><a href="projects/template.html" data-tags="software web" data-year="2025" data-line="[One line]">[Project 5]</a></li>
+        <li><a href="projects/template.html" data-tags="hardware" data-year="2025" data-line="[One line]">[Project 6]</a></li>
+        <li><a href="projects/template.html" data-tags="ml research" data-year="2025" data-line="[One line]">[Project 7]</a></li>
+        <li><a href="projects/template.html" data-tags="software" data-year="2024" data-line="[One line]">[Project 8]</a></li>
+        <li><a href="projects/template.html" data-tags="hardware robotics" data-year="2024" data-line="[One line]">[Project 9]</a></li>
+        <li><a href="projects/template.html" data-tags="software" data-year="2024" data-line="[One line]">[Project 10]</a></li>
+        <li><a href="projects/template.html" data-tags="research" data-year="2024" data-line="[One line]">[Project 11]</a></li>
+        <li><a href="projects/template.html" data-tags="hardware" data-year="2023" data-line="[One line]">[Project 12]</a></li>
+        <li><a href="projects/template.html" data-tags="software ml" data-year="2023" data-line="[One line]">[Project 13]</a></li>
+        <li><a href="projects/template.html" data-tags="software" data-year="2023" data-line="[One line]">[Project 14]</a></li>
+      </ul>
     </main>
 
     <footer>© 2026 David Nguyen</footer>

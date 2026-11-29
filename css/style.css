@@ -275,145 +275,79 @@ footer {
 /* =========================================================
    Projects index
    ========================================================= */
-/* Built by js/projects.js from the <li class="proj"> list */
+/* The ASCII star chart (drawn by js/starmap.js from .proj-source) */
+.starmap { margin-top: 40px; }
 
-/* covers, shared by featured cards and the preview */
-.feat-cover, .preview-cover { aspect-ratio: 16 / 10; overflow: hidden; }
-.feat-cover .slot, .preview-cover .slot { height: 100%; }
-.feat-cover img, .preview-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ---- Selected ---- */
-.featured-wrap { margin-top: 56px; }
-.featured {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-.feat { display: block; text-decoration: none; }
-.feat-cover img {
-  filter: brightness(.85) saturate(.9);
-  transition: filter .5s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
-}
-.feat:hover .feat-cover img { filter: none; transform: scale(1.03); }
-.feat-meta { margin-top: 12px; font-size: 13px; color: var(--faint); }
-.feat h3 {
-  margin-top: 2px;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.3;
-  transition: color .2s;
-}
-.feat:hover h3 { color: var(--accent); }
-.feat-line { margin-top: 4px; font-size: 16px; line-height: 1.45; color: var(--dim); }
-
-/* ---- All projects ---- */
-.proj-index { margin-top: 72px; }
-.proj-head {
+.starmap-bar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px 24px;
-  margin-bottom: 10px;
+  gap: 14px;
+  margin-bottom: 14px;
+  font: 13px/1.4 "Cascadia Mono", Consolas, Menlo, ui-monospace, monospace;
 }
-.proj-head h2 { margin: 0; }
-
-.proj-filters { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.proj-filters button {
-  padding: 2px 0;
+.starmap-bar[hidden] { display: none; }
+.starmap-bar button {
+  padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
   font: inherit;
-  font-size: 15px;
   color: var(--faint);
-  border-bottom: 1px solid transparent;
-  transition: color .2s, border-color .2s;
+  cursor: pointer;
+  transition: color .2s;
 }
-.proj-filters button:hover { color: var(--ink); }
-.proj-filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.proj-filters .n { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.proj-filters button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.starmap-bar button:hover,
+.starmap-bar button[aria-pressed="true"] { color: var(--ink); }
+.starmap-bar button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
-.proj-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 48px;
-  align-items: start;
-}
-
-.proj-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
-.proj { border-top: 1px solid var(--rule); }
-/* one line per project: year | name | summary (cut off) | type */
-.proj a {
-  display: grid;
-  grid-template-columns: 52px auto minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 16px;
-  padding: 11px 0;
-  text-decoration: none;
-}
-.proj-year {
-  grid-column: 1;
-  font-size: 14px;
-  color: var(--faint);
-  font-variant-numeric: tabular-nums;
-}
-.proj-name { grid-column: 2; font-weight: 700; color: var(--ink); white-space: nowrap; transition: color .2s; }
-.proj-line {
-  grid-column: 3;
-  min-width: 0;
+.starmap-pre {
+  margin: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 15px;
-  color: var(--dim);
-}
-.proj-type {
-  grid-column: 4;
-  font-size: 13px;
+  white-space: pre;
+  font: 13px/1.45 "Cascadia Mono", Consolas, Menlo, ui-monospace, monospace;
   color: var(--faint);
-  white-space: nowrap;
 }
-.proj-stack, .proj-cover { display: none; }
+.starmap-pre a { color: var(--ink); text-decoration: none; }
+.starmap-pre a.hl .nm { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.starmap-pre .bg { color: #3d3630; }
+.starmap-pre .ln { opacity: .45; }
+.starmap-pre .ttl { opacity: .8; }
+.starmap-pre .yr { color: var(--faint); }
 
-.proj a:hover .proj-name,
-.proj.is-active .proj-name { color: var(--accent); }
-.proj a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+/* constellation colors, in the order categories first appear */
+.starmap-pre .c0 { color: #d36a45; }   /* rust   */
+.starmap-pre .c1 { color: #9fb6cc; }   /* steel  */
+.starmap-pre .c2 { color: #e7a83a; }   /* suit mustard */
+.starmap-pre .c3 { color: #9fb58b; }   /* sage   */
+.starmap-pre .c4 { color: #c7a2c2; }   /* dusk   */
+.starmap-pre .c5 { color: #d8cfc0; }
+.starmap-pre .c6 { color: #b98e64; }
+.starmap-pre .c7 { color: #8fb8b0; }
+.starmap-pre a.pj { color: var(--ink); }
 
-/* preview panel */
-.proj-preview { position: sticky; top: 32px; }
-.proj-preview.swap { animation: fade .3s ease-out; }
-.preview-meta { margin-top: 14px; font-size: 13px; color: var(--faint); }
-.preview-name { margin-top: 2px; font-size: 20px; font-weight: 700; line-height: 1.3; }
-.preview-line { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--dim); }
-.preview-stack { margin-top: 10px; font-size: 14px; color: var(--faint); }
+/* Mars, dark limb to lit edge */
+.starmap-pre .m0 { color: #3a0d09; }
+.starmap-pre .m1 { color: #5c140d; }
+.starmap-pre .m2 { color: #861a13; }
+.starmap-pre .m3 { color: #b4231a; }
+.starmap-pre .m4 { color: #d7372a; }
+.starmap-pre .m5 { color: #ee6a45; }
 
-@media (max-width: 860px) {
-  .featured { grid-template-columns: 1fr 1fr; }
-  .featured .feat:nth-child(3) { display: none; }
-  .proj-body { grid-template-columns: 1fr; }
-  .proj-preview { display: none; }
-  /* without a preview, show the one-liner under the name */
-  .proj a { grid-template-columns: 44px minmax(0, 1fr); row-gap: 2px; }
-  .proj-line {
-    grid-column: 2;
-    grid-row: 2;
-    white-space: normal;
-    line-height: 1.45;
-  }
-  .proj-name { white-space: normal; }
-  .proj-type { grid-column: 2; grid-row: 3; }
+/* hovering a project: its constellation lights up, the rest fade */
+.starmap-pre a, .starmap-pre .ln, .starmap-pre .ttl, .starmap-pre .st { transition: opacity .2s; }
+.starmap-pre.focus a.pj:not(.on),
+.starmap-pre.focus .ln:not(.on),
+.starmap-pre.focus .ttl:not(.on) { opacity: .25; }
+.starmap-pre.focus .ln.on { opacity: .95; }
+
+.starmap-readout {
+  min-height: 3.2em;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--faint);
 }
-@media (max-width: 560px) {
-  .featured { grid-template-columns: 1fr; }
-  .featured .feat:nth-child(3) { display: block; }
-}
+.starmap-readout.on { color: var(--dim); }
+.starmap-readout strong { color: var(--ink); }
+.starmap-readout .sub { color: var(--dim); }
 
 
 /* =========================================================
