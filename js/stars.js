@@ -16,7 +16,7 @@
     bandWidth: 0.16,     // fraction of the screen's longer side
     haze: 0.022,         // brightness of the band's glow (keep tiny)
     maxAlpha: 0.85,
-    keepClear: 'p, h1, h2, h3, li, dl, figure, aside, blockquote, pre, table, .top, .date, .portrait, .poster-col, .cover, .back, .paper-nav a, .bookcase, .entry-side, footer',
+    keepClear: 'p, h1, h2, h3, li, dl, figure, aside, blockquote, pre, table, .top, .date, .portrait, .poster-col, .cover, .back, .paper-nav a, .bookcase, .entry-side, .feat, .proj-filters, .proj-preview, footer',
     clearPad: 6,         // px of empty sky around those elements
   };
 

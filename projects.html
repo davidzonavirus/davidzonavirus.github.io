@@ -11,18 +11,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/stars.js" defer></script>
+  <script src="js/projects.js" defer></script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
   <!--
-    PROJECTS INDEX
-    One <a class="project"> per project, best first. Each links to its own write-up in /projects/.
-    To add a project: copy projects/template.html, rename it (e.g. projects/bldc-actuator.html),
-    then copy one <a class="project"> block below and point it there.
-
-    Cover images: put them in assets/projects/<project>/cover.jpg and swap the
-    <div class="slot"> for <img src="assets/projects/<project>/cover.jpg" alt="...">.
-    Landscape, roughly 16:10. Dark or neutral backgrounds sit best on the black page.
+    PROJECTS
+    Write each project ONCE, as an <li class="proj"> in the list below, best or newest first.
+    Everything else on the page is built from that list (js/projects.js):
+      - data-featured      shows it in "Selected" at the top (the first 3 marked are used)
+      - data-tags="..."    space-separated categories; they become the filters and the
+                           type shown on each row (e.g. "hardware robotics")
+      - <img class="proj-cover" src="..."> the cover, shown in the hover preview and the
+                           featured cards. Landscape, about 16:10, in assets/projects/<slug>/
+      - .proj-stack        the tools, shown in the preview
+    Each project's write-up is its own page: copy projects/template.html to projects/<slug>.html
+    and point the row's link at it.
   -->
 
   <div class="page page-mid">
@@ -42,45 +46,158 @@
         <p><span class="ph">[One or two sentences framing the work below. What ties these together? e.g. "Things I've built to understand how ___ works." Each one has a short write-up.]</span></p>
       </section>
 
-      <div class="projects">
+      <!-- Filled from the projects marked data-featured -->
+      <section class="featured-wrap">
+        <h2>Selected</h2>
+        <div class="featured"></div>
+      </section>
 
-        <a class="project" href="projects/template.html">
-          <div class="cover">
-            <div class="slot">cover image · the finished thing, 16:10</div>
-          </div>
-          <div class="project-text">
-            <p class="project-meta"><span class="ph">[YYYY]</span> · <span class="ph">[type: hardware / software / research / ML]</span></p>
-            <h2><span class="ph">[Project name]</span></h2>
-            <p><span class="ph">[Two sentences. What it is, and the one technical idea or result that makes it interesting. Write it so a recruiter gets it and an engineer wants to click.]</span></p>
-            <p class="project-stack"><span class="ph">[stack: e.g. C++, STM32, KiCad, PyTorch]</span></p>
-          </div>
-        </a>
+      <section class="proj-index">
+        <div class="proj-head">
+          <h2>All projects</h2>
+          <div class="proj-filters" role="toolbar" aria-label="Filter projects"></div>
+        </div>
 
-        <a class="project" href="projects/template.html">
-          <div class="cover">
-            <div class="slot">cover image</div>
-          </div>
-          <div class="project-text">
-            <p class="project-meta"><span class="ph">[YYYY]</span> · <span class="ph">[type]</span></p>
-            <h2><span class="ph">[Project name]</span></h2>
-            <p><span class="ph">[Two sentences. Pick projects that show range: something systems-heavy, something people used, something you built purely because you were curious.]</span></p>
-            <p class="project-stack"><span class="ph">[stack]</span></p>
-          </div>
-        </a>
+        <div class="proj-body">
+          <ul class="proj-list">
+          <li class="proj" data-tags="hardware robotics" data-featured>
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2026]</span></span>
+              <span class="proj-name"><span class="ph">[Project 1]</span></span>
+              <span class="proj-line"><span class="ph">[One line: what it is + the interesting part. Shown in the list, the preview and the featured card.]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="software" data-featured>
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2026]</span></span>
+              <span class="proj-name"><span class="ph">[Project 2]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="ml software" data-featured>
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2025]</span></span>
+              <span class="proj-name"><span class="ph">[Project 3]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="hardware">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2025]</span></span>
+              <span class="proj-name"><span class="ph">[Project 4]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="software web">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2025]</span></span>
+              <span class="proj-name"><span class="ph">[Project 5]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="hardware">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2025]</span></span>
+              <span class="proj-name"><span class="ph">[Project 6]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="ml research">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2025]</span></span>
+              <span class="proj-name"><span class="ph">[Project 7]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="software">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2024]</span></span>
+              <span class="proj-name"><span class="ph">[Project 8]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="hardware robotics">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2024]</span></span>
+              <span class="proj-name"><span class="ph">[Project 9]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="software">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2024]</span></span>
+              <span class="proj-name"><span class="ph">[Project 10]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="research">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2024]</span></span>
+              <span class="proj-name"><span class="ph">[Project 11]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="hardware">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2023]</span></span>
+              <span class="proj-name"><span class="ph">[Project 12]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="software ml">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2023]</span></span>
+              <span class="proj-name"><span class="ph">[Project 13]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          <li class="proj" data-tags="software">
+            <a href="projects/template.html">
+              <span class="proj-year"><span class="ph">[2023]</span></span>
+              <span class="proj-name"><span class="ph">[Project 14]</span></span>
+              <span class="proj-line"><span class="ph">[One line]</span></span>
+              <span class="proj-stack"><span class="ph">[stack]</span></span>
+            </a>
+            <!-- <img class="proj-cover" src="assets/projects/slug/cover.jpg" alt=""> -->
+          </li>
+          </ul>
 
-        <a class="project" href="projects/template.html">
-          <div class="cover">
-            <div class="slot">cover image</div>
-          </div>
-          <div class="project-text">
-            <p class="project-meta"><span class="ph">[YYYY]</span> · <span class="ph">[type]</span></p>
-            <h2><span class="ph">[Project name]</span></h2>
-            <p><span class="ph">[Two sentences.]</span></p>
-            <p class="project-stack"><span class="ph">[stack]</span></p>
-          </div>
-        </a>
-
-      </div>
+          <!-- Filled on hover / focus. Hidden on small screens. -->
+          <aside class="proj-preview" aria-hidden="true">
+            <div class="preview-cover"></div>
+            <p class="preview-meta"></p>
+            <h3 class="preview-name"></h3>
+            <p class="preview-line"></p>
+            <p class="preview-stack"></p>
+          </aside>
+        </div>
+      </section>
     </main>
 
     <footer>© 2026 David Nguyen</footer>
